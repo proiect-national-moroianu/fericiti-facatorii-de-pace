@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fericiți făcătorii de pace - Fericirea a VII-a (Matei 5, 9)</title>
+  <meta name="description" content="Lucrare despre Fericirea a VII-a (Matei 5, 9): Sfânta Scriptură, Sfinții Părinți, Sfinții români canonizați în 2024-2025, planșe tematice, mărturii și Atelierul păcii.">
+  <meta name="theme-color" content="#112425">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23112425'/><circle cx='32' cy='32' r='21' fill='none' stroke='%23DFB968' stroke-width='2.2'/><path d='M21 35c6-8 14-12 22-10-3 6-2 10 3 13-8 4-17 3-25-3z' fill='%23FAF6EE'/><path d='M43 27c3 1 5 3 6 5' stroke='%236EC9AD' stroke-width='2.2' stroke-linecap='round' fill='none'/></svg>">
+  <link rel="stylesheet" href="css/fonts.css">
+  <script>
+    (function () {
+      try {
+        if ('scrollRestoration' in history) {
+          history.scrollRestoration = 'manual';
+        }
+        var navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        var isReload = (navEntry && navEntry.type === 'reload') || (performance.navigation && performance.navigation.type === 1);
+        if (isReload && window.location.hash) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+        if (isReload || !window.location.hash) {
+          window.scrollTo(0, 0);
+        }
+      } catch (e) {}
+      try {
+        if (localStorage.getItem('pacea-theme') === 'dark') {
+          document.documentElement.classList.add('theme-dark-init');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Sari la conținut</a>
+
+  <!-- Cortină curbată de deschidere -->
+  <div id="introCurtain" class="intro-curtain" aria-hidden="true">
+    <div class="intro-curtain-inner">
+      <svg class="intro-emblem" width="76" height="76" viewBox="0 0 76 76" fill="none">
+        <circle class="intro-ring-outer" cx="38" cy="38" r="34" stroke="#DFB968" stroke-width="1.2"/>
+        <circle class="intro-ring-inner" cx="38" cy="38" r="24" stroke="#DFB968" stroke-width="0.9" stroke-dasharray="3 5" opacity="0.7"/>
+        <path class="intro-cross" d="M38 20v36M26 32h24" stroke="#FAF6EE" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <div class="intro-word">
+        <span class="intro-greek">ΕΙΡΗΝΟΠΟΙΟΙ</span>
+        <span class="intro-sub">Matei 5, 9</span>
+      </div>
+      <div class="intro-bar"><span id="introBarFill"></span></div>
+    </div>
+    <svg class="intro-curve" viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path d="M0,0 L1440,0 L1440,20 Q720,120 0,20 Z" fill="currentColor"/>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      function forceClearCurtain() {
+        var c = document.getElementById('introCurtain');
+        if (!c || c.classList.contains('is-done') || c.classList.contains('is-leaving')) return;
+        c.classList.add('is-leaving');
+        setTimeout(function () { c.classList.add('is-done'); }, 880);
+      }
+      setTimeout(forceClearCurtain, 1400);
+      window.addEventListener('pageshow', function (ev) {
+        if (ev.persisted) {
+          var c = document.getElementById('introCurtain');
+          if (c) c.classList.add('is-done');
+        }
+      });
+    })();
+  </script>
+
+  <!-- Straturi ambientale GPU -->
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+  <div class="parchment-grain" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Cursor contextual flotant pentru planșe și video -->
+  <div id="cursorLens" class="cursor-lens" aria-hidden="true">
+    <span id="cursorLensText"></span>
+  </div>
+
+  <!-- Bară progres citire -->
+  <div id="readProgress" aria-hidden="true">
+    <span id="readProgressBar"></span>
+  </div>
+
+  <!-- Notificare discretă -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Tooltip global unitar pentru toate butoanele -->
+  <div id="uiTooltip" class="ui-tooltip" role="tooltip" aria-hidden="true"></div>
+
+  <!-- Fond sonor local din folderul audio/ -->
+  <audio id="bgAudio" loop preload="none">
+    <source src="audio/clasica.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Bara de navigație fixă -->
+  <nav class="topbar" aria-label="Navigație principală">
+    <div class="topbar-inner">
+      <a href="#top" id="brandHome" class="brand is-at-top" data-tooltip="Înapoi la începutul paginii" aria-disabled="true">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 6.2v11.6M8.2 10.2h7.6"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Făcătorii de pace</span>
+          <span class="brand-sub">Matei 5, 9</span>
+        </span>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+        <a href="#scriptura" class="nav-link"><span class="roll-wrap"><span class="roll-a">Scriptură</span><span class="roll-b" aria-hidden="true">Scriptură</span></span></a>
+        <a href="#parinti" class="nav-link"><span class="roll-wrap"><span class="roll-a">Sfinții Părinți</span><span class="roll-b" aria-hidden="true">Sfinții Părinți</span></span></a>
+        <a href="#sfinti-romani" class="nav-link"><span class="roll-wrap"><span class="roll-a">Sfinții români</span><span class="roll-b" aria-hidden="true">Sfinții români</span></span></a>
+        <a href="#media" class="nav-link"><span class="roll-wrap"><span class="roll-a">Planșe și mărturii</span><span class="roll-b" aria-hidden="true">Planșe și mărturii</span></span></a>
+        <a href="#atelier" class="nav-link"><span class="roll-wrap"><span class="roll-a">Atelierul păcii - minitest</span><span class="roll-b" aria-hidden="true">Atelierul păcii - minitest</span></span></a>
+      </div>
+
+      <div class="nav-tools">
+        <button id="audioBtn" class="tool-pill has-tooltip" type="button" data-tooltip="Pornește muzica liniștită de fundal" aria-label="Pornește muzica liniștită de fundal" aria-pressed="false">
+          <canvas id="audioViz" width="28" height="16" aria-hidden="true"></canvas>
+          <span id="audioLabel" class="hide-sm">Sunet</span>
+        </button>
+
+        <button id="themeBtn" class="tool-pill has-tooltip" type="button" data-tooltip="Treci la tema întunecată - schimbă culorile și imaginea de început" aria-label="Treci la tema întunecată - schimbă culorile și imaginea de început" aria-pressed="false">
+          <span id="themeIcon" class="theme-icon-wrap" aria-hidden="true"></span>
+          <span id="themeLabel" class="hide-sm">Temă</span>
+        </button>
+
+        <button id="menuToggle" class="tool-pill icon-btn mobile-only" type="button" aria-label="Deschide cuprinsul" aria-expanded="false" aria-controls="mobileDrawer">
+          <span class="hamburger" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Cuprins full-screen pentru ecrane mici -->
+  <div id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-panel">
+      <div class="mobile-drawer-kicker">Cuprins &bull; Matei 5, 9</div>
+      <div class="mobile-drawer-list">
+        <a href="#scriptura" class="mobile-nav-item"><span class="m-num">01</span><span class="m-title">Sfânta Scriptură</span><span class="m-arrow" aria-hidden="true">→</span></a>
+        <a href="#parinti" class="mobile-nav-item"><span class="m-num">02</span><span class="m-title">Sfinții Părinți</span><span class="m-arrow" aria-hidden="true">→</span></a>
+        <a href="#sfinti-romani" class="mobile-nav-item"><span class="m-num">03</span><span class="m-title">Sfinții români</span><span class="m-arrow" aria-hidden="true">→</span></a>
+        <a href="#media" class="mobile-nav-item"><span class="m-num">04</span><span class="m-title">Planșe și mărturii</span><span class="m-arrow" aria-hidden="true">→</span></a>
+        <a href="#atelier" class="mobile-nav-item"><span class="m-num">05</span><span class="m-title">Atelierul păcii - minitest</span><span class="m-arrow" aria-hidden="true">→</span></a>
+        <a href="#bibliografie" class="mobile-nav-item"><span class="m-num">06</span><span class="m-title">Bibliografie</span><span class="m-arrow" aria-hidden="true">→</span></a>
+      </div>
+      <div class="mobile-drawer-foot">Popovici Tudor-Constantin &bull; Săcele, Brașov</div>
+    </div>
+  </div>
+
+  <!-- Șină laterală de capitole (Desktop) -->
+  <aside class="chapter-rail" aria-label="Capitole">
+    <div class="rail-track" aria-hidden="true">
+      <div id="railFill" class="rail-fill"></div>
+    </div>
+    <a href="#top" class="rail-dot active" data-rail="#top" aria-label="Început">
+      <span class="rail-tip">Deschidere</span>
+    </a>
+    <a href="#scriptura" class="rail-dot" data-rail="#scriptura" aria-label="Partea I: Scriptură">
+      <span class="rail-tip">01 Scriptură</span>
+    </a>
+    <a href="#parinti" class="rail-dot" data-rail="#parinti" aria-label="Partea II: Sfinții Părinți">
+      <span class="rail-tip">02 Sfinții Părinți</span>
+    </a>
+    <a href="#sfinti-romani" class="rail-dot" data-rail="#sfinti-romani" aria-label="Partea III: Sfinții români">
+      <span class="rail-tip">03 Sfinții români</span>
+    </a>
+    <a href="#media" class="rail-dot" data-rail="#media" aria-label="Partea IV: Planșe și mărturii">
+      <span class="rail-tip">04 Planșe și mărturii</span>
+    </a>
+    <a href="#atelier" class="rail-dot" data-rail="#atelier" aria-label="Partea V: Atelierul păcii - minitest">
+      <span class="rail-tip">05 Atelierul păcii - minitest</span>
+    </a>
+    <a href="#bibliografie" class="rail-dot" data-rail="#bibliografie" aria-label="Bibliografie">
+      <span class="rail-tip">06 Bibliografie</span>
+    </a>
+  </aside>
+
+  <!-- Buton plutitor Înapoi sus -->
+  <button id="backToTop" class="back-to-top" type="button" aria-label="Înapoi la începutul paginii" data-tooltip="Înapoi la începutul paginii">
+    <svg class="btt-ring" width="46" height="46" viewBox="0 0 46 46" aria-hidden="true">
+      <circle class="btt-track" cx="23" cy="23" r="20"/>
+      <circle id="bttArc" class="btt-arc" cx="23" cy="23" r="20"/>
+    </svg>
+    <svg class="btt-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7"/>
+    </svg>
+  </button>
+
+  <!-- HERO -->
+  <header id="top" class="hero">
+    <div id="heroBackdrop" class="hero-backdrop" aria-hidden="true">
+      <img class="hero-bg-img hero-bg-light" src="imagini/cei_12_apostoli.png" alt="" decoding="async">
+      <img class="hero-bg-img hero-bg-dark" src="imagini/cruciade.png" alt="" decoding="async">
+      <div class="hero-bg-veil"></div>
+    </div>
+    <div class="hero-ambient-halo" aria-hidden="true"></div>
+    <div class="hero-light-rays" aria-hidden="true"></div>
+    <svg class="hero-sacred-ring" viewBox="0 0 560 560" fill="none" aria-hidden="true">
+      <circle cx="280" cy="280" r="264" stroke="currentColor" stroke-width="0.7" stroke-dasharray="4 10"/>
+      <circle cx="280" cy="280" r="212" stroke="currentColor" stroke-width="0.6" opacity="0.7"/>
+      <circle cx="280" cy="280" r="154" stroke="currentColor" stroke-width="0.6" stroke-dasharray="2 8" opacity="0.5"/>
+    </svg>
+
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-meta-row">
+          <div class="kicker">Fericirea a VII-a &bull; Predica de pe Munte</div>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="line-mask"><span class="anim-word">Fericiți <em>făcătorii</em></span></span>
+          <span class="line-mask"><span class="anim-word">de pace</span></span>
+        </h1>
+
+        <p class="hero-verse">„...că aceia fiii lui Dumnezeu se vor chema.” (Matei 5, 9)</p>
+
+        <p class="hero-desc">
+          În originalul grec al Evangheliei, cuvântul folosit este
+          <button type="button" id="etymTrigger" class="etym-trigger" aria-expanded="false" aria-controls="etymDrawer" data-tooltip="Deschide explicația cuvântului grec eirenopoioi">
+            <strong>eirenopoioi</strong>
+            <span class="greek-script">(εἰρηνοποιοί)</span>
+            <span class="etym-caret" aria-hidden="true">
+              <svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 1.5v9M1.5 6h9"/></svg>
+            </span>
+          </button>
+          - nu oameni care stau deoparte, ci <em>lucrători ai păcii</em>, chemați să vindece dezbinarea pornind din propria inimă.
+        </p>
+
+        <!-- Note filologice expandabile -->
+        <div id="etymDrawer" class="etym-drawer" aria-hidden="true">
+          <div class="etym-drawer-inner">
+            <div class="etym-card">
+              <div class="etym-formula">
+                <div class="etym-part">
+                  <span class="etym-greek">εἰρήνη</span>
+                  <span class="etym-translit">eirēnē</span>
+                  <span class="etym-meaning">pace deplină, armonie, împăcare</span>
+                </div>
+                <span class="etym-plus" aria-hidden="true">+</span>
+                <div class="etym-part">
+                  <span class="etym-greek">ποιέω</span>
+                  <span class="etym-translit">poieō</span>
+                  <span class="etym-meaning">a lucra, a făuri, a zidi</span>
+                </div>
+              </div>
+              <div class="etym-result">
+                <span class="etym-eq" aria-hidden="true">=</span>
+                <div>
+                  <strong>Făuritori activi ai păcii</strong>
+                  <small>Cuvânt unic în Noul Testament - apare numai în Matei 5, 9</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#scriptura" class="btn btn-primary magnetic-btn">
+            <span class="roll-wrap"><span class="roll-a">Începe lectura</span><span class="roll-b" aria-hidden="true">Începe lectura</span></span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="#atelier" class="btn btn-secondary magnetic-btn">
+            <span class="roll-wrap"><span class="roll-a">Atelierul păcii - minitest</span><span class="roll-b" aria-hidden="true">Atelierul păcii - minitest</span></span>
+          </a>
+        </div>
+
+        <div class="hero-pillars" aria-label="Cuprins rapid">
+          <a href="#scriptura" class="pillar-chip"><span class="p-idx">01</span>Sfânta Scriptură<span class="p-arrow" aria-hidden="true">→</span></a>
+          <a href="#parinti" class="pillar-chip"><span class="p-idx">02</span>Sfinții Părinți<span class="p-arrow" aria-hidden="true">→</span></a>
+          <a href="#sfinti-romani" class="pillar-chip"><span class="p-idx">03</span>Canonizări 2024-2025<span class="p-arrow" aria-hidden="true">→</span></a>
+          <a href="#media" class="pillar-chip"><span class="p-idx">04</span>Planșe și mărturii<span class="p-arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-frame-ornament" aria-hidden="true"></div>
+        <figure class="plate-frame tilt-card" data-lightbox="0" data-cursor="MĂREȘTE ↗" tabindex="0" role="button" aria-label="Mărește Planșa 01 - Simbolistica biblică a păcii">
+          <div class="plate-media">
+            <img src="imagini/hero-pacea.jpg" alt="Planșă ilustrată: porumbelul cu ramura de măslin și versetul Matei 5, 9">
+          </div>
+          <figcaption class="plate-caption">
+            <span>Planșa 01 - Simbolistica biblică a păcii (<em>eirenopoioi</em>)</span>
+            <span class="plate-zoom-tag">Mărește ↗</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <a href="#scriptura" class="scroll-cue" aria-label="Coboară la prima parte">
+      <span class="scroll-cue-text">Coboară</span>
+      <span class="scroll-cue-line" aria-hidden="true"></span>
+    </a>
+  </header>
+
+  <!-- Bandă tipografică cinetică dublă -->
+  <div class="ribbon-marquee" aria-hidden="true">
+    <div class="ribbon-row" id="ribbonRowA">
+      <div class="ribbon-track">
+        <div class="ribbon-group">
+          <span>Fericiți făcătorii de pace, că aceia fiii lui Dumnezeu se vor chema</span>
+          <span class="ribbon-sep">✦</span>
+          <span>El este pacea noastră (Efeseni 2, 14)</span>
+          <span class="ribbon-sep">✦</span>
+          <span>Caută pacea și o urmează pe ea (Psalmul 33, 13)</span>
+          <span class="ribbon-sep">✦</span>
+          <span>Cu pace Domnului să ne rugăm</span>
+          <span class="ribbon-sep">✦</span>
+        </div>
+        <div class="ribbon-group">
+          <span>Fericiți făcătorii de pace, că aceia fiii lui Dumnezeu se vor chema</span>
+          <span class="ribbon-sep">✦</span>
+          <span>El este pacea noastră (Efeseni 2, 14)</span>
+          <span class="ribbon-sep">✦</span>
+          <span>Caută pacea și o urmează pe ea (Psalmul 33, 13)</span>
+          <span class="ribbon-sep">✦</span>
+          <span>Cu pace Domnului să ne rugăm</span>
+          <span class="ribbon-sep">✦</span>
+        </div>
+      </div>
+    </div>
+    <div class="ribbon-row ribbon-row-ghost" id="ribbonRowB">
+      <div class="ribbon-track ribbon-track-rev">
+        <div class="ribbon-group">
+          <span>Εἰρηνοποιοί &bull; Lucrătorii păcii</span>
+          <span class="ribbon-sep">✦</span>
+          <span>Domn al Păcii (Isaia 9, 5)</span>
+          <span class="ribbon-sep">✦</span>
+          <span>Pacea Mea o dau vouă (Ioan 14, 27)</span>
+          <span class="ribbon-sep">✦</span>
+          <span>Pace tuturor!</span>
+          <span class="ribbon-sep">✦</span>
+        </div>
+        <div class="ribbon-group">
+          <span>Εἰρηνοποιοί &bull; Lucrătorii păcii</span>
+          <span class="ribbon-sep">✦</span>
+          <span>Domn al Păcii (Isaia 9, 5)</span>
+          <span class="ribbon-sep">✦</span>
+          <span>Pacea Mea o dau vouă (Ioan 14, 27)</span>
+          <span class="ribbon-sep">✦</span>
+          <span>Pace tuturor!</span>
+          <span class="ribbon-sep">✦</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- PARTEA I: SFÂNTA SCRIPTURĂ -->
+    <section id="scriptura" class="chapter rev-group">
+      <span class="chapter-rule" aria-hidden="true"></span>
+      <div class="bg-numeral prlx-num" aria-hidden="true">01</div>
+      <div class="container">
+        <div class="chapter-header">
+          <div class="kicker">Partea I &bull; Sfânta Scriptură</div>
+          <h2 class="section-title">
+            <span class="line-mask"><span class="anim-word">De la darul lui Hristos</span></span>
+            <span class="line-mask"><span class="anim-word">la lucrarea zilnică</span></span>
+          </h2>
+          <p class="section-lead rev-item">
+            Alege una dintre cele trei trepte ale păcii creștine (sinteză după Sfântul Cuvios Cleopa Ilie) și deschide oricare dintre versetele biblice pentru a-l citi în întregime.
+          </p>
+        </div>
+
+        <div class="split-grid">
+          <div class="rev-item">
+            <div class="tab-bar" role="tablist" aria-label="Cele trei dimensiuni ale păcii">
+              <button class="tab-btn active" role="tab" id="dim-tab-0" aria-selected="true" aria-controls="dimensionPanel" data-dim="0">
+                <span class="tab-num">Treapta I</span>
+                <span class="tab-name">Cu Dumnezeu</span>
+                <span class="tab-sub">Izvorul harului</span>
+              </button>
+              <button class="tab-btn" role="tab" id="dim-tab-1" aria-selected="false" aria-controls="dimensionPanel" data-dim="1">
+                <span class="tab-num">Treapta II</span>
+                <span class="tab-name">Cu sine</span>
+                <span class="tab-sub">Rânduiala inimii</span>
+              </button>
+              <button class="tab-btn" role="tab" id="dim-tab-2" aria-selected="false" aria-controls="dimensionPanel" data-dim="2">
+                <span class="tab-num">Treapta III</span>
+                <span class="tab-name">Cu aproapele</span>
+                <span class="tab-sub">Lucrarea iubirii</span>
+              </button>
+            </div>
+
+            <div class="step-progress-rail" aria-hidden="true">
+              <span id="dimRailFill" class="step-progress-fill"></span>
+            </div>
+
+            <div id="dimensionPanel" class="dimension-panel" role="tabpanel" aria-labelledby="dim-tab-0"></div>
+          </div>
+
+          <div class="split-sticky rev-item">
+            <figure class="plate-frame plate-reveal tilt-card" data-lightbox="1" data-cursor="MĂREȘTE ↗" tabindex="0" role="button" aria-label="Mărește Planșa 02 - Arhitectura celor trei păci">
+              <div class="plate-media prlx-img-wrap">
+                <img class="prlx-img" src="imagini/scara-pacii.jpg" alt="Cele trei trepte ale împăcării: cu Dumnezeu, cu sine, cu aproapele">
+              </div>
+              <figcaption class="plate-caption">
+                <span>Planșa 02 - Arhitectura celor trei păci</span>
+                <span class="plate-zoom-tag">Mărește ↗</span>
+              </figcaption>
+            </figure>
+
+            <div id="dimBridgeCard" class="synthesis-bridge">
+              <div class="bridge-head">
+                <svg id="bridgeIconSvg" class="bridge-sigil" width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true"></svg>
+                <div>
+                  <div class="bridge-label">Rostul acestei trepte</div>
+                  <div id="dimBridgeStepName" class="bridge-step-name">Pacea cu Dumnezeu</div>
+                </div>
+              </div>
+              <p id="dimBridgeText"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERLUDIU EDITORIAL ÎN CONTRAST ÎNTUNECAT -->
+    <section class="quote-interlude sanctuary-band rev-group" aria-label="Citat al Sfântului Serafim de Sarov">
+      <div class="sanctuary-glow" aria-hidden="true"></div>
+      <svg id="interludeRing" class="sanctuary-ring" viewBox="0 0 420 420" fill="none" aria-hidden="true">
+        <circle cx="210" cy="210" r="196" stroke="#DFB968" stroke-width="0.7" stroke-dasharray="4 10"/>
+        <circle cx="210" cy="210" r="144" stroke="#6EC9AD" stroke-width="0.6" opacity="0.6"/>
+      </svg>
+
+      <div class="container">
+        <div class="byzantine-divider" aria-hidden="true">
+          <span></span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>
+          <span></span>
+        </div>
+
+        <div class="interlude-box">
+          <p class="interlude-quote" id="scrubQuote">
+            „Dobândește pacea lăuntrică și mii de oameni din jurul tău se vor mântui.”
+          </p>
+          <div class="interlude-author rev-item">
+            <span class="author-rule" aria-hidden="true"></span>
+            <span>Sfântul Serafim de Sarov - Convorbirea cu Motovilov</span>
+          </div>
+        </div>
+
+        <div class="byzantine-divider" aria-hidden="true">
+          <span></span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>
+          <span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTEA II: SFINȚII PĂRINȚI -->
+    <section id="parinti" class="chapter rev-group">
+      <span class="chapter-rule" aria-hidden="true"></span>
+      <div class="bg-numeral prlx-num" aria-hidden="true">02</div>
+      <div class="container">
+        <div class="chapter-header">
+          <div class="kicker">Partea II &bull; Tradiția patristică</div>
+          <h2 class="section-title">
+            <span class="line-mask"><span class="anim-word">Cum tâlcuiesc Sfinții Părinți</span></span>
+            <span class="line-mask"><span class="anim-word">Fericirea a VII-a</span></span>
+          </h2>
+          <p class="section-lead rev-item">
+            Sfinții Părinți arată limpede că nimeni nu poate aduce liniște între oameni dacă poartă furtună în propria inimă. Alege un autor pentru a-i citi tâlcuirea.
+          </p>
+        </div>
+
+        <div class="patristic-layout">
+          <div class="patristic-side rev-item">
+            <div class="father-list" id="fatherList" role="tablist" aria-label="Tâlcuitori patristici">
+              <span id="fatherSlider" class="father-slider" aria-hidden="true"></span>
+              <button class="father-btn active" role="tab" id="father-tab-0" aria-selected="true" aria-controls="fatherDetail" data-father="0">
+                <span class="father-num">I</span>
+                <div class="father-meta">
+                  <strong>Sfântul Ioan Gură de Aur</strong>
+                  <small>sec. IV &bull; Omilii la Matei, Omilia XV</small>
+                </div>
+                <span class="father-arrow" aria-hidden="true">→</span>
+              </button>
+              <button class="father-btn" role="tab" id="father-tab-1" aria-selected="false" aria-controls="fatherDetail" data-father="1">
+                <span class="father-num">II</span>
+                <div class="father-meta">
+                  <strong>Sfântul Grigorie de Nyssa</strong>
+                  <small>sec. IV &bull; Despre Fericiri, Cuvântul VII</small>
+                </div>
+                <span class="father-arrow" aria-hidden="true">→</span>
+              </button>
+              <button class="father-btn" role="tab" id="father-tab-2" aria-selected="false" aria-controls="fatherDetail" data-father="2">
+                <span class="father-num">III</span>
+                <div class="father-meta">
+                  <strong>Sfântul Teofilact al Bulgariei</strong>
+                  <small>sec. XI-XII &bull; Tâlcuirea la Matei</small>
+                </div>
+                <span class="father-arrow" aria-hidden="true">→</span>
+              </button>
+              <button class="father-btn" role="tab" id="father-tab-3" aria-selected="false" aria-controls="fatherDetail" data-father="3">
+                <span class="father-num">IV</span>
+                <div class="father-meta">
+                  <strong>Fericitul Augustin</strong>
+                  <small>sec. IV-V &bull; Predica de pe Munte, I</small>
+                </div>
+                <span class="father-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+
+            <figure class="plate-frame plate-compact plate-reveal tilt-card" data-lightbox="2" data-cursor="MĂREȘTE ↗" tabindex="0" role="button" aria-label="Mărește Planșa 03 - Patru stâlpi ai tâlcuirii patristice">
+              <div class="plate-media">
+                <img src="imagini/sfintii-parinti.jpg" alt="Planșa 03: Patru stâlpi ai tâlcuirii patristice">
+              </div>
+              <figcaption class="plate-caption">
+                <span>Planșa 03 - Patru stâlpi patristici</span>
+                <span class="plate-zoom-tag">Mărește ↗</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="patristic-main rev-item">
+            <div id="fatherDetail" class="father-detail" role="tabpanel" aria-labelledby="father-tab-0"></div>
+          </div>
+        </div>
+
+        <!-- Ecoul liturgic -->
+        <div class="liturgy-feature tilt-card rev-item">
+          <figure class="liturgy-thumb" data-lightbox="4" data-cursor="MĂREȘTE ↗" tabindex="0" role="button" aria-label="Mărește Planșa 05 - Dimensiunea liturgică a păcii">
+            <img src="imagini/liturghia-pacii.jpg" alt="Planșă liturgică: Cu pace Domnului să ne rugăm">
+            <span class="liturgy-zoom">Planșa 05 ↗</span>
+          </figure>
+          <div class="liturgy-copy">
+            <div class="kicker kicker-light">Ecoul în cultul Bisericii &bull; Sfânta Liturghie</div>
+            <h3>„Cu pace Domnului să ne rugăm!”</h3>
+            <p>
+              În <strong>Sfânta Liturghie</strong>, pacea nu este un simplu cuvânt de salut, ci respirația întregii slujbe: deschide <em>Ectenia mare</em> („Pentru pacea de sus și pentru mântuirea sufletelor noastre”) și revine neîncetat prin binecuvântarea preotului - <em>„Pace tuturor!”</em>.
+            </p>
+            <div class="liturgy-pills">
+              <span class="liturgy-pill">Ectenia mare</span>
+              <span class="liturgy-pill">„Pace tuturor!”</span>
+              <span class="liturgy-pill">„Să ne iubim unii pe alții”</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTEA III: SFINȚII ROMÂNI CANONIZAȚI ÎN 2024-2025 -->
+    <section id="sfinti-romani" class="chapter rev-group">
+      <span class="chapter-rule" aria-hidden="true"></span>
+      <div class="bg-numeral prlx-num" aria-hidden="true">03</div>
+      <div class="container">
+        <div class="chapter-header">
+          <div class="kicker">Partea III &bull; Canonizări 2024-2025</div>
+          <h2 class="section-title">
+            <span class="line-mask"><span class="anim-word">Sfinții români,</span></span>
+            <span class="line-mask"><span class="anim-word">mărturisitori ai păcii</span></span>
+          </h2>
+          <p class="section-lead rev-item">
+            Dintre cei 16 sfinți români canonizați de Sfântul Sinod în 2024 și proclamați solemn în 2025, șase au lăsat cuvinte esențiale despre pacea lăuntrică, iertare și lucrarea Fericirii a VII-a.
+          </p>
+        </div>
+
+        <!-- Repere istorice cu contor animat la intrare -->
+        <div class="canon-strip rev-item">
+          <div class="canon-stat">
+            <span class="canon-val"><span class="count-up" data-target="16" data-suffix=" sfinți">16 sfinți</span> &bull; 11-12 iulie 2024</span>
+            <span class="canon-lbl">Hotărârea Sfântului Sinod al Bisericii Ortodoxe Române</span>
+          </div>
+          <div class="canon-stat">
+            <span class="canon-val">4 februarie <span class="count-up" data-start="2000" data-target="2025">2025</span></span>
+            <span class="canon-lbl">Proclamarea generală la Centenarul Patriarhiei Române</span>
+          </div>
+          <div class="canon-stat">
+            <span class="canon-val"><span class="count-up" data-target="6" data-suffix=" mărturisitori">6 mărturisitori</span></span>
+            <span class="canon-lbl">Cuvinte vii despre pace și iertare în secolul XX</span>
+          </div>
+        </div>
+
+        <div class="filter-bar-wrap rev-item">
+          <div class="filter-row" id="filterRow" role="group" aria-label="Filtrează după temă">
+            <span id="filterSlider" class="filter-slider" aria-hidden="true"></span>
+            <button class="filter-pill active" type="button" data-filter="all">Toți <span class="f-count">6</span></button>
+            <button class="filter-pill" type="button" data-filter="smerenie">Smerenie și comuniune <span class="f-count">2</span></button>
+            <button class="filter-pill" type="button" data-filter="iertare">Iertare și conștiință <span class="f-count">2</span></button>
+            <button class="filter-pill" type="button" data-filter="misiune">Ascultare și misiune <span class="f-count">2</span></button>
+          </div>
+          <button type="button" class="plate-quick-btn" data-lightbox="3">
+            <span>Vezi Planșa 04</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+
+        <div class="saints-grid" id="saintsGrid">
+          <article class="saint-card tilt-card rev-item" data-cat="smerenie" data-saint="sofian">
+            <div class="saint-bg" aria-hidden="true">
+              <img src="imagini/sfantul-cuvios-marturisitor-sofian-de-la-antim.png" alt="" decoding="async">
+            </div>
+            <button type="button" class="saint-portrait-hit" data-saint-lightbox="0" data-cursor="ICOANĂ ↗" aria-label="Mărește icoana Sfântului Cuvios Mărturisitor Sofian de la Antim"></button>
+            <div class="saint-top">
+              <div class="saint-head-meta">
+                <div class="saint-tag">Smerenie și iubire</div>
+                <span class="saint-date">1912-2002 &bull; 16 sept.</span>
+              </div>
+              <h3>Sf. Cuvios Mărturisitor Sofian de la Antim</h3>
+              <blockquote class="saint-quote">
+                „Dumnezeu, pacea noastră, este însăși dragostea plină de smerenie, care ocrotește creatura Sa față de dușmanul diavol, dușman de moarte al omului.”
+              </blockquote>
+              <p class="saint-insight">Sursa păcii nu este diplomația de suprafață, ci smerenia care naște iubire autentică.</p>
+            </div>
+            <div class="saint-foot">
+              <div class="saint-source">Arhim. Sofian Boghiu, <em>Smerenia și dragostea, însușirile trăirii ortodoxe</em>.</div>
+              <div class="saint-actions">
+                <button type="button" class="icon-zoom-btn" data-saint-lightbox="0" data-tooltip="Mărește icoana la dimensiune completă" aria-label="Mărește icoana Sfântului Sofian de la Antim">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                </button>
+                <button type="button" class="copy-quote-btn" data-copy="„Dumnezeu, pacea noastră, este însăși dragostea plină de smerenie, care ocrotește creatura Sa față de dușmanul diavol, dușman de moarte al omului.” - Sf. Cuvios Mărturisitor Sofian de la Antim" data-tooltip="Copiază citatul" aria-label="Copiază citatul Sfântului Sofian de la Antim">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="saint-card tilt-card rev-item" data-cat="smerenie" data-saint="staniloae">
+            <div class="saint-bg" aria-hidden="true">
+              <img src="imagini/sfantul-preot-marturisitor-dumitru-staniloae.png" alt="" decoding="async">
+            </div>
+            <button type="button" class="saint-portrait-hit" data-saint-lightbox="1" data-cursor="ICOANĂ ↗" aria-label="Mărește icoana Sfântului Preot Mărturisitor Dumitru Stăniloae"></button>
+            <div class="saint-top">
+              <div class="saint-head-meta">
+                <div class="saint-tag">Teologie și comuniune</div>
+                <span class="saint-date">1903-1993 &bull; 4 oct.</span>
+              </div>
+              <h3>Sf. Preot Mărturisitor Dumitru Stăniloae</h3>
+              <blockquote class="saint-quote">
+                „Pacea deplină, iubirea deplină sunt ale Persoanei supreme, ale lui Dumnezeu.”
+              </blockquote>
+              <p class="saint-insight">Pacea depășește absența conflictului: este comuniunea vie prin care omul își învinge egoismul.</p>
+            </div>
+            <div class="saint-foot">
+              <div class="saint-source">Nota 2173 la Sf. Chiril al Alexandriei, PSB 41; v. și <em>Învățătura ortodoxă despre pace</em> (1960).</div>
+              <div class="saint-actions">
+                <button type="button" class="icon-zoom-btn" data-saint-lightbox="1" data-tooltip="Mărește icoana la dimensiune completă" aria-label="Mărește icoana Sfântului Dumitru Stăniloae">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                </button>
+                <button type="button" class="copy-quote-btn" data-copy="„Pacea deplină, iubirea deplină sunt ale Persoanei supreme, ale lui Dumnezeu.” - Sf. Preot Mărturisitor Dumitru Stăniloae" data-tooltip="Copiază citatul" aria-label="Copiază citatul Sfântului Dumitru Stăniloae">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="saint-card tilt-card rev-item" data-cat="misiune" data-saint="paisie">
+            <div class="saint-bg" aria-hidden="true">
+              <img src="imagini/sf_paisie_florentina_mardari.png" alt="" decoding="async">
+            </div>
+            <button type="button" class="saint-portrait-hit" data-saint-lightbox="2" data-cursor="ICOANĂ ↗" aria-label="Mărește icoana Sfântului Cuvios Paisie de la Sihăstria"></button>
+            <div class="saint-top">
+              <div class="saint-head-meta">
+                <div class="saint-tag">Ascultare și liniște</div>
+                <span class="saint-date">1897-1990 &bull; 2 dec.</span>
+              </div>
+              <h3>Sf. Cuvios Paisie de la Sihăstria</h3>
+              <blockquote class="saint-quote">
+                „Lasă-te întotdeauna în voia lui Dumnezeu și vei avea pace în sufletul sfinției tale.”
+              </blockquote>
+              <p class="saint-insight">Îndemnul lui repetat - „Ci cu pace, cu pace!” - arată că liniștea inimii precede împăcarea lumii.</p>
+            </div>
+            <div class="saint-foot">
+              <div class="saint-source">Arhim. Ioanichie Bălan, <em>Părintele Paisie duhovnicul</em>, Ed. Trinitas, 1993, pp. 101-102; Doxologia.</div>
+              <div class="saint-actions">
+                <button type="button" class="icon-zoom-btn" data-saint-lightbox="2" data-tooltip="Mărește icoana la dimensiune completă" aria-label="Mărește icoana Sfântului Paisie de la Sihăstria">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                </button>
+                <button type="button" class="copy-quote-btn" data-copy="„Lasă-te întotdeauna în voia lui Dumnezeu și vei avea pace în sufletul sfinției tale.” - Sf. Cuvios Paisie de la Sihăstria" data-tooltip="Copiază citatul" aria-label="Copiază citatul Sfântului Paisie de la Sihăstria">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="saint-card tilt-card rev-item" data-cat="iertare" data-saint="arsenie">
+            <div class="saint-bg" aria-hidden="true">
+              <img src="imagini/sfantul-cuvios-marturisitor-arsenie-de-la-prislop.png" alt="" decoding="async">
+            </div>
+            <button type="button" class="saint-portrait-hit" data-saint-lightbox="3" data-cursor="ICOANĂ ↗" aria-label="Mărește icoana Sfântului Cuvios Mărturisitor Arsenie de la Prislop"></button>
+            <div class="saint-top">
+              <div class="saint-head-meta">
+                <div class="saint-tag">Iertare și conștiință</div>
+                <span class="saint-date">1910-1989 &bull; 28 noi.</span>
+              </div>
+              <h3>Sf. Cuvios Mărturisitor Arsenie de la Prislop</h3>
+              <blockquote class="saint-quote">
+                „Omul cu conștiința curată suferă, dar pacea sufletului său este netulburată.” / „Nu se poate pace fără iertare.”
+              </blockquote>
+              <p class="saint-insight">Fără curăția conștiinței și fără iertarea sinceră, orice împăcare rămâne fragilă.</p>
+            </div>
+            <div class="saint-foot">
+              <div class="saint-source">Părintele Arsenie Boca, <em>Cuvinte vii</em>; tematică reluată în <em>Cărarea Împărăției</em>, Deva, 2006.</div>
+              <div class="saint-actions">
+                <button type="button" class="icon-zoom-btn" data-saint-lightbox="3" data-tooltip="Mărește icoana la dimensiune completă" aria-label="Mărește icoana Sfântului Arsenie de la Prislop">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                </button>
+                <button type="button" class="copy-quote-btn" data-copy="„Omul cu conștiința curată suferă, dar pacea sufletului său este netulburată.” / „Nu se poate pace fără iertare.” - Sf. Cuvios Mărturisitor Arsenie de la Prislop" data-tooltip="Copiază citatul" aria-label="Copiază citatul Sfântului Arsenie de la Prislop">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="saint-card tilt-card rev-item" data-cat="iertare" data-saint="cleopa">
+            <div class="saint-bg" aria-hidden="true">
+              <img src="imagini/sf_cleopa_florentina_mardari.png" alt="" decoding="async">
+            </div>
+            <button type="button" class="saint-portrait-hit" data-saint-lightbox="4" data-cursor="ICOANĂ ↗" aria-label="Mărește icoana Sfântului Cuvios Cleopa de la Sihăstria"></button>
+            <div class="saint-top">
+              <div class="saint-head-meta">
+                <div class="saint-tag">Cele trei planuri</div>
+                <span class="saint-date">1912-1998 &bull; 2 dec.</span>
+              </div>
+              <h3>Sf. Cuvios Cleopa de la Sihăstria</h3>
+              <blockquote class="saint-quote">
+                „Dobândește pacea cu Dumnezeu și mulțime de oameni se va mântui în jurul tău.”
+              </blockquote>
+              <p class="saint-insight">Explică pacea în trei dimensiuni unite: cu Dumnezeu, cu propria conștiință și cu aproapele.</p>
+            </div>
+            <div class="saint-foot">
+              <div class="saint-source"><em>Predică la Duminica a XX-a după Rusalii</em>; <em>Muntele Fericirilor</em>; mărturii Doxologia.</div>
+              <div class="saint-actions">
+                <button type="button" class="icon-zoom-btn" data-saint-lightbox="4" data-tooltip="Mărește icoana la dimensiune completă" aria-label="Mărește icoana Sfântului Cleopa de la Sihăstria">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                </button>
+                <button type="button" class="copy-quote-btn" data-copy="„Dobândește pacea cu Dumnezeu și mulțime de oameni se va mântui în jurul tău.” - Sf. Cuvios Cleopa de la Sihăstria" data-tooltip="Copiază citatul" aria-label="Copiază citatul Sfântului Cleopa de la Sihăstria">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="saint-card tilt-card rev-item" data-cat="misiune" data-saint="ilarion">
+            <div class="saint-bg" aria-hidden="true">
+              <img src="imagini/sf_preot_mucenic_ilarion.png" alt="" decoding="async">
+            </div>
+            <button type="button" class="saint-portrait-hit" data-saint-lightbox="5" data-cursor="ICOANĂ ↗" aria-label="Mărește icoana Sfântului Preot Mucenic Ilarion Felea"></button>
+            <div class="saint-top">
+              <div class="saint-head-meta">
+                <div class="saint-tag">Misiune activă</div>
+                <span class="saint-date">1903-1961 &bull; 18 sept.</span>
+              </div>
+              <h3>Sf. Preot Mucenic Ilarion Felea</h3>
+              <blockquote class="saint-quote">
+                Creștinii sunt chemați să fie „făcătorii de pace în lume, ucenicii și ostașii lui Hristos”.
+              </blockquote>
+              <p class="saint-insight">Subliniază că a fi făcător de pace presupune curaj moral, responsabilitate și mărturisire.</p>
+            </div>
+            <div class="saint-foot">
+              <div class="saint-source">Pr. Prof. Ilarion V. Felea, <em>Spre Tabor</em>, vol. I-IV.</div>
+              <div class="saint-actions">
+                <button type="button" class="icon-zoom-btn" data-saint-lightbox="5" data-tooltip="Mărește icoana la dimensiune completă" aria-label="Mărește icoana Sfântului Ilarion Felea">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                </button>
+                <button type="button" class="copy-quote-btn" data-copy="Creștinii sunt chemați să fie „făcătorii de pace în lume, ucenicii și ostașii lui Hristos”. - Sf. Preot Mucenic Ilarion Felea" data-tooltip="Copiază citatul" aria-label="Copiază citatul Sfântului Ilarion Felea">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTEA IV: PLANȘE TEMATICE ȘI MĂRTURII -->
+    <section id="media" class="chapter rev-group">
+      <span class="chapter-rule" aria-hidden="true"></span>
+      <div class="bg-numeral prlx-num" aria-hidden="true">04</div>
+      <div class="container">
+        <div class="chapter-header">
+          <div class="kicker">Partea IV &bull; Imagini și înregistrări</div>
+          <h2 class="section-title">
+            <span class="line-mask"><span class="anim-word">Planșe tematice</span></span>
+            <span class="line-mask"><span class="anim-word">și mărturii filmate</span></span>
+          </h2>
+          <p class="section-lead rev-item">
+            Cinci planșe ilustrate care rezumă temele lucrării și patru înregistrări de arhivă - cântări ale Fericirilor, cuvinte ale marilor duhovnici și documentare despre mărturisitorii români.
+          </p>
+        </div>
+
+        <div class="sub-heading rev-item">
+          <h3>Planșe tematice</h3>
+          <span class="sub-hint">Apasă pe orice planșă pentru a o privi în detaliu</span>
+        </div>
+
+        <div class="gallery-bento">
+          <figure class="gallery-item gallery-featured plate-reveal tilt-card rev-item" data-lightbox="0" data-cursor="MĂREȘTE ↗" tabindex="0" role="button" aria-label="Deschide Planșa 01 - Lumina păcii">
+            <div class="gallery-media prlx-img-wrap">
+              <img class="prlx-img" src="imagini/hero-pacea.jpg" alt="Lumina păcii - Matei 5, 9">
+              <span class="gallery-num">01</span>
+              <span class="gallery-hover-pill">Mărește ↗</span>
+            </div>
+            <figcaption>
+              <strong>Lumina păcii (Matei 5, 9)</strong>
+              <span>Simbolistica porumbelului și termenul <em>eirenopoioi</em></span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item gallery-featured plate-reveal tilt-card rev-item" data-lightbox="1" data-cursor="MĂREȘTE ↗" tabindex="0" role="button" aria-label="Deschide Planșa 02 - Cele trei trepte ale păcii">
+            <div class="gallery-media prlx-img-wrap">
+              <img class="prlx-img" src="imagini/scara-pacii.jpg" alt="Cele trei trepte ale împăcării">
+              <span class="gallery-num">02</span>
+              <span class="gallery-hover-pill">Mărește ↗</span>
+            </div>
+            <figcaption>
+              <strong>Cele trei trepte ale păcii</strong>
+              <span>Cu Dumnezeu, cu sine și cu aproapele</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item plate-reveal tilt-card rev-item" data-lightbox="2" data-cursor="MĂREȘTE ↗" tabindex="0" role="button" aria-label="Deschide Planșa 03 - Tâlcuirea Sfinților Părinți">
+            <div class="gallery-media prlx-img-wrap">
+              <img class="prlx-img" src="imagini/sfintii-parinti.jpg" alt="Patru stâlpi ai tâlcuirii patristice">
+              <span class="gallery-num">03</span>
+              <span class="gallery-hover-pill">Mărește ↗</span>
+            </div>
+            <figcaption>
+              <strong>Tâlcuirea Sfinților Părinți</strong>
+              <span>Patru stâlpi ai exegezei patristice</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item plate-reveal tilt-card rev-item" data-lightbox="3" data-cursor="MĂREȘTE ↗" tabindex="0" role="button" aria-label="Deschide Planșa 04 - Sfinții români (2024-2025)">
+            <div class="gallery-media prlx-img-wrap">
+              <img class="prlx-img" src="imagini/sfintii-romani-2025.jpg" alt="Sfinții români, mărturisitori ai păcii">
+              <span class="gallery-num">04</span>
+              <span class="gallery-hover-pill">Mărește ↗</span>
+            </div>
+            <figcaption>
+              <strong>Sfinții români (2024-2025)</strong>
+              <span>Șase mărturisitori ai păcii creștine</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item plate-reveal tilt-card rev-item" data-lightbox="4" data-cursor="MĂREȘTE ↗" tabindex="0" role="button" aria-label="Deschide Planșa 05 - Pacea în Sfânta Liturghie">
+            <div class="gallery-media prlx-img-wrap">
+              <img class="prlx-img" src="imagini/liturghia-pacii.jpg" alt="Dimensiunea liturgică a păcii">
+              <span class="gallery-num">05</span>
+              <span class="gallery-hover-pill">Mărește ↗</span>
+            </div>
+            <figcaption>
+              <strong>Pacea în Sfânta Liturghie</strong>
+              <span>„Cu pace Domnului să ne rugăm!”</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="sub-heading rev-item">
+          <h3>Mărturii și cântări</h3>
+          <span class="sub-hint">Selecție de arhivă (se deschid pe YouTube)</span>
+        </div>
+
+        <div class="yt-grid">
+          <article class="yt-card tilt-card rev-item">
+            <a class="yt-thumb-wrap yt-direct-link" href="https://www.youtube.com/watch?v=eZnqyIh_eRI" target="_blank" rel="noopener noreferrer" data-cursor="YOUTUBE ↗" aria-label="Deschide pe YouTube: Fericirile și stihirile Fericirilor">
+              <img src="imagini/yt-putna.jpg" alt="Fericirile - Psalții Mănăstirii Putna" decoding="async" onerror="this.onerror=null;this.src='imagini/liturghia-pacii.jpg';">
+              <span class="yt-play-badge" aria-hidden="true">
+                <span class="yt-pulse" aria-hidden="true"></span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+              <span class="yt-duration">06:41</span>
+            </a>
+            <div class="yt-body">
+              <div class="yt-channel">Psalții Sfintei Mănăstiri Putna &bull; Cântare liturgică</div>
+              <h4>Fericirile și stihirile Fericirilor</h4>
+              <p>Cântarea liturgică a Fericirilor, inclusiv Fericirea a VII-a, interpretată de psalții Mănăstirii Putna.</p>
+              <div class="yt-actions">
+                <a class="btn btn-primary btn-sm yt-direct-link" href="https://www.youtube.com/watch?v=eZnqyIh_eRI" target="_blank" rel="noopener noreferrer">
+                  <span class="roll-wrap"><span class="roll-a">Urmărește pe YouTube</span><span class="roll-b" aria-hidden="true">Urmărește pe YouTube</span></span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="yt-card tilt-card rev-item">
+            <a class="yt-thumb-wrap yt-direct-link" href="https://www.youtube.com/watch?v=pwMBCEI7TFM" target="_blank" rel="noopener noreferrer" data-cursor="YOUTUBE ↗" aria-label="Deschide pe YouTube: Proclamarea canonizării celor 16 sfinți români">
+              <img src="imagini/yt-canonizare.jpg" alt="Proclamarea canonizării celor 16 sfinți români" decoding="async" onerror="this.onerror=null;this.src='imagini/sfintii-romani-2025.jpg';">
+              <span class="yt-play-badge" aria-hidden="true">
+                <span class="yt-pulse" aria-hidden="true"></span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+              <span class="yt-duration">29:21</span>
+            </a>
+            <div class="yt-body">
+              <div class="yt-channel">TRINITAS TV &bull; Eveniment istoric 2025</div>
+              <h4>Proclamarea canonizării celor 16 sfinți români</h4>
+              <p>Momentul solemn al proclamării generale a celor 16 sfinți duhovnici și mărturisitori români din secolul XX.</p>
+              <div class="yt-actions">
+                <a class="btn btn-primary btn-sm yt-direct-link" href="https://www.youtube.com/watch?v=pwMBCEI7TFM" target="_blank" rel="noopener noreferrer">
+                  <span class="roll-wrap"><span class="roll-a">Urmărește pe YouTube</span><span class="roll-b" aria-hidden="true">Urmărește pe YouTube</span></span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="yt-card tilt-card rev-item">
+            <a class="yt-thumb-wrap yt-direct-link" href="https://www.youtube.com/watch?v=Tvg6nMlg2Os" target="_blank" rel="noopener noreferrer" data-cursor="YOUTUBE ↗" aria-label="Deschide pe YouTube: Părintele Paisie Olaru pentru pacea sufletească">
+              <img src="imagini/yt-paisie.jpg" alt="Părintele Paisie Olaru despre pacea sufletească" decoding="async" onerror="this.onerror=null;this.src='imagini/scara-pacii.jpg';">
+              <span class="yt-play-badge" aria-hidden="true">
+                <span class="yt-pulse" aria-hidden="true"></span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+              <span class="yt-duration">10:09</span>
+            </a>
+            <div class="yt-body">
+              <div class="yt-channel">Arhivă duhovnicească &bull; Sf. Cuvios Paisie Olaru</div>
+              <h4>Înregistrare rară - Părintele Paisie Olaru pentru pacea sufletească</h4>
+              <p>Vocea blândă și cuvintele de mângâiere ale Sfântului Cuvios Paisie de la Sihăstria despre liniștea sufletului.</p>
+              <div class="yt-actions">
+                <a class="btn btn-primary btn-sm yt-direct-link" href="https://www.youtube.com/watch?v=Tvg6nMlg2Os" target="_blank" rel="noopener noreferrer">
+                  <span class="roll-wrap"><span class="roll-a">Urmărește pe YouTube</span><span class="roll-b" aria-hidden="true">Urmărește pe YouTube</span></span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="yt-card tilt-card rev-item">
+            <a class="yt-thumb-wrap yt-direct-link" href="https://www.youtube.com/watch?v=0n0yZXMhFdw" target="_blank" rel="noopener noreferrer" data-cursor="YOUTUBE ↗" aria-label="Deschide pe YouTube: Sfântul Dumitru Stăniloae - Teologul luminii">
+              <img src="imagini/yt-staniloae.jpg" alt="Documentar TVR Sfântul Dumitru Stăniloae" decoding="async" onerror="this.onerror=null;this.src='imagini/sfintii-parinti.jpg';">
+              <span class="yt-play-badge" aria-hidden="true">
+                <span class="yt-pulse" aria-hidden="true"></span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+              <span class="yt-duration">21:54</span>
+            </a>
+            <div class="yt-body">
+              <div class="yt-channel">Universul Credinței - TVR &bull; Documentar 2025</div>
+              <h4>Sfântul Preot Mărturisitor Dumitru Stăniloae - Teologul luminii</h4>
+              <p>Documentar dedicat vieții, mărturisirii și operei teologice despre comuniune și iubire ale Sfântului Dumitru Stăniloae.</p>
+              <div class="yt-actions">
+                <a class="btn btn-primary btn-sm yt-direct-link" href="https://www.youtube.com/watch?v=0n0yZXMhFdw" target="_blank" rel="noopener noreferrer">
+                  <span class="roll-wrap"><span class="roll-a">Urmărește pe YouTube</span><span class="roll-b" aria-hidden="true">Urmărește pe YouTube</span></span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTEA V: ATELIERUL PĂCII -->
+    <section id="atelier" class="chapter rev-group">
+      <span class="chapter-rule" aria-hidden="true"></span>
+      <div class="bg-numeral prlx-num" aria-hidden="true">05</div>
+      <div class="container">
+        <div class="chapter-header">
+          <div class="kicker">Partea V &bull; Exercițiu de discernământ</div>
+          <h2 class="section-title">
+            <span class="line-mask"><span class="anim-word">Atelierul păcii - minitest</span></span>
+            <span class="line-mask"><span class="anim-word">alegeri din viața de zi cu zi</span></span>
+          </h2>
+          <p class="section-lead rev-item">
+            Trei întâmplări de la școală și de acasă, urmate de trei întrebări scurte din cuprinsul lucrării. La final poți păstra o diplomă cu numele tău.
+          </p>
+        </div>
+
+        <div class="atelier-shell rev-item">
+          <aside class="atelier-meter-card">
+            <div class="meter-kicker">Măsura inimii</div>
+            <h3>Cadranul armoniei</h3>
+            <p>Fiecare alegere de împăcare și fiecare răspuns bun aprind lumina păcii.</p>
+
+            <div class="gauge-wrap">
+              <span id="gaugeWave" class="gauge-wave" aria-hidden="true"></span>
+              <svg width="204" height="204" viewBox="0 0 204 204" aria-hidden="true">
+                <defs>
+                  <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#6EC9AD"/>
+                    <stop offset="55%" stop-color="#E5C16E"/>
+                    <stop offset="100%" stop-color="#F6DC97"/>
+                  </linearGradient>
+                  <filter id="gaugeGlow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feGaussianBlur stdDeviation="3.5" result="blur"/>
+                    <feMerge>
+                      <feMergeNode in="blur"/>
+                      <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                  </filter>
+                </defs>
+                <circle cx="102" cy="102" r="92" fill="none" stroke="rgba(229,193,110,0.16)" stroke-width="1" stroke-dasharray="3 7"/>
+                <circle cx="102" cy="102" r="78" fill="none" stroke="rgba(255,255,255,0.11)" stroke-width="10"/>
+                <circle id="gaugeArc" cx="102" cy="102" r="78" fill="none" stroke="url(#gaugeGrad)" stroke-width="10" stroke-linecap="round" filter="url(#gaugeGlow)" transform="rotate(-90 102 102)"/>
+              </svg>
+              <div class="gauge-center">
+                <span id="gaugeDelta" class="gauge-delta" aria-hidden="true"></span>
+                <span id="gaugeVal" class="gauge-val">0%</span>
+                <span class="gauge-lbl">Armonie</span>
+              </div>
+            </div>
+
+            <div id="gaugeMood" class="gauge-mood">La început de drum</div>
+
+            <div class="meter-phases">
+              <div class="meter-phase-group">
+                <span class="meter-phase-lbl">Dileme (1-3)</span>
+                <div id="stageDotsDilema" class="atelier-stage-dots"></div>
+              </div>
+              <div class="meter-phase-group">
+                <span class="meter-phase-lbl">Întrebări (4-6)</span>
+                <div id="stageDotsQuiz" class="atelier-stage-dots"></div>
+              </div>
+            </div>
+          </aside>
+
+          <div id="atelierMain" class="atelier-main" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BIBLIOGRAFIE ȘI RESURSE VERIFICABILE -->
+    <section id="bibliografie" class="chapter chapter-biblio rev-group">
+      <span class="chapter-rule" aria-hidden="true"></span>
+      <div class="bg-numeral prlx-num" aria-hidden="true">06</div>
+      <div class="container">
+        <div class="chapter-header">
+          <div class="kicker">Izvoare și lecturi</div>
+          <h2 class="section-title">
+            <span class="line-mask"><span class="anim-word">Bibliografie și resurse</span></span>
+          </h2>
+          <p class="section-lead rev-item">
+            Toate textele scripturistice, comentariile patristice, mărturiile sfinților români și înregistrările folosite în lucrare pot fi verificate direct din linkurile de mai jos.
+          </p>
+        </div>
+
+        <div class="biblio-grid">
+          <!-- Card 1: Sfânta Scriptură -->
+          <div class="biblio-card tilt-card rev-item">
+            <div class="biblio-head">
+              <span class="biblio-icon" aria-hidden="true">✦</span>
+              <h3>Sfânta Scriptură (Biblia Ortodoxă)</h3>
+            </div>
+            <p class="biblio-intro">
+              <em>Biblia sau Sfânta Scriptură</em>, Editura Institutului Biblic și de Misiune Ortodoxă (ediția online <strong>bibliaortodoxa.ro</strong>):
+            </p>
+            <div class="biblio-chips">
+              <a class="biblio-pill" href="https://www.bibliaortodoxa.ro/carte.php?id=55&cap=5" target="_blank" rel="noopener noreferrer">Matei 5, 9 ↗</a>
+              <a class="biblio-pill" href="https://www.bibliaortodoxa.ro/carte.php?id=65&cap=33" target="_blank" rel="noopener noreferrer">Psalmul 33, 13 ↗</a>
+              <a class="biblio-pill" href="https://www.bibliaortodoxa.ro/carte.php?id=43&cap=9" target="_blank" rel="noopener noreferrer">Isaia 9, 5 ↗</a>
+              <a class="biblio-pill" href="https://www.bibliaortodoxa.ro/carte.php?id=35&cap=14" target="_blank" rel="noopener noreferrer">Ioan 14, 27 ↗</a>
+              <a class="biblio-pill" href="https://www.bibliaortodoxa.ro/carte.php?id=70&cap=12" target="_blank" rel="noopener noreferrer">Romani 12, 18 ↗</a>
+              <a class="biblio-pill" href="https://www.bibliaortodoxa.ro/carte.php?id=19&cap=2" target="_blank" rel="noopener noreferrer">Efeseni 2, 14 ↗</a>
+              <a class="biblio-pill" href="https://www.bibliaortodoxa.ro/carte.php?id=30&cap=3" target="_blank" rel="noopener noreferrer">Iacov 3, 18 ↗</a>
+            </div>
+          </div>
+
+          <!-- Card 2: Cultul liturgic și Sfinții Părinți -->
+          <div class="biblio-card tilt-card rev-item">
+            <div class="biblio-head">
+              <span class="biblio-icon" aria-hidden="true">✦</span>
+              <h3>Cultul liturgic și Sfinții Părinți</h3>
+            </div>
+            <ul class="biblio-list">
+              <li>
+                <em>Liturghierul</em> - <a class="biblio-link" href="https://doxologia.ro/ce-este-ectenia-mare" target="_blank" rel="noopener noreferrer">Ectenia mare (Doxologia)&nbsp;↗</a> și <a class="biblio-link" href="https://doxologia.ro/de-ce-trebuie-cu-pace-domnului-sa-ne-rugam" target="_blank" rel="noopener noreferrer">„Cu pace Domnului să ne rugăm”&nbsp;↗</a>.
+              </li>
+              <li>
+                Sf. Ioan Gură de Aur (<em>Omilii la Matei</em>, XV) - <a class="biblio-link" href="https://doxologia.ro/fii-tu-facator-de-pace-asa-cum-este-hristos" target="_blank" rel="noopener noreferrer">„Fii și tu făcător de pace, așa cum este Hristos” (Doxologia)&nbsp;↗</a>.
+              </li>
+              <li>
+                Sf. Grigorie de Nyssa (<em>Despre Fericiri</em>, VII, PSB) - <a class="biblio-link" href="https://doxologia.ro/este-necesar-mai-mult-ca-oricand-sa-ne-pastram-pacea-sufletului" target="_blank" rel="noopener noreferrer">Despre păstrarea păcii sufletului (Doxologia)&nbsp;↗</a>.
+              </li>
+              <li>
+                Sf. Teofilact al Bulgariei și Fer. Augustin - <a class="biblio-link" href="https://basilica.ro/pacepepamant-facatorii-de-pace-devin-fiii-lui-dumnezeu-ce-poate-fi-mai-presus-de-asta/" target="_blank" rel="noopener noreferrer">Tâlcuiri patristice la Matei 5, 9 (Basilica.ro)&nbsp;↗</a>.
+              </li>
+            </ul>
+          </div>
+
+          <!-- Card 3: Canonizările 2024-2025 și Sfinții români -->
+          <div class="biblio-card tilt-card rev-item">
+            <div class="biblio-head">
+              <span class="biblio-icon" aria-hidden="true">✦</span>
+              <h3>Canonizările 2024-2025 și Sfinții români</h3>
+            </div>
+            <ul class="biblio-list">
+              <li>
+                Sfântul Sinod al BOR - <a class="biblio-link" href="https://basilica.ro/comunicat-sinodul-bisericii-ortodoxe-romane-a-aprobat-16-canonizari/" target="_blank" rel="noopener noreferrer">Comunicat 11-12 iulie 2024 (Basilica.ro)&nbsp;↗</a> și <a class="biblio-link" href="https://basilica.ro/moment-istoric-la-catedrala-patriarhala-au-fost-proclamati-noii-sfinti-marturisitori/" target="_blank" rel="noopener noreferrer">Proclamarea din 4 februarie 2025&nbsp;↗</a>.
+              </li>
+              <li>
+                <a class="biblio-link" href="https://doxologia.ro/care-este-izvorul-nesecat-al-pacii" target="_blank" rel="noopener noreferrer">Sf. Sofian de la Antim - Izvorul păcii (Doxologia)&nbsp;↗</a> &bull; <a class="biblio-link" href="https://doxologia.ro/pacea-sufleteasca-este-molipsitoare" target="_blank" rel="noopener noreferrer">Sf. Dumitru Stăniloae (Doxologia)&nbsp;↗</a>.
+              </li>
+              <li>
+                <a class="biblio-link" href="https://doxologia.ro/ieroschimonahul-paisie-olaru-cel-mai-greu-pacat-al-lumii-de-azi" target="_blank" rel="noopener noreferrer">Sf. Paisie de la Sihăstria (Doxologia)&nbsp;↗</a> &bull; <a class="biblio-link" href="https://doxologia.ro/rugaciunea-adevarata-cere-iertarea-lumii-nu-osandirea-ei" target="_blank" rel="noopener noreferrer">Sf. Arsenie de la Prislop (Doxologia)&nbsp;↗</a>.
+              </li>
+              <li>
+                <a class="biblio-link" href="https://doxologia.ro/cuvinte-cheie/cleopa-ilie" target="_blank" rel="noopener noreferrer">Sf. Cleopa de la Sihăstria (Doxologia)&nbsp;↗</a> &bull; <a class="biblio-link" href="https://doxologia.ro/incarcerat-la-aiud-60-de-ani-de-la-plecarea-la-domnul-parintelui-ilarion-felea-duhovnicul-tinerilor" target="_blank" rel="noopener noreferrer">Sf. Ilarion Felea (Doxologia)&nbsp;↗</a>.
+              </li>
+            </ul>
+          </div>
+
+          <!-- Card 4: Alte izvoare, iconografie și resurse video -->
+          <div class="biblio-card tilt-card rev-item">
+            <div class="biblio-head">
+              <span class="biblio-icon" aria-hidden="true">✦</span>
+              <h3>Alte izvoare, iconografie și video</h3>
+            </div>
+            <ul class="biblio-list">
+              <li>
+                Sf. Serafim de Sarov - <a class="biblio-link" href="https://www.crestinortodox.ro/credinta/convorbirea-motovilov-sfantului-serafim-sarov-159106.html" target="_blank" rel="noopener noreferrer">Convorbirea cu Motovilov (CreștinOrtodox.ro)&nbsp;↗</a>.
+              </li>
+              <li>
+                Nicolae Steinhardt - <a class="biblio-link" href="https://doxologia.ro/fericirile-monahului-nicolae-de-la-rohia" target="_blank" rel="noopener noreferrer">Fericirile și Jurnalul fericirii (Doxologia)&nbsp;↗</a>; Rugăciunea atribuită Sf. Francisc de Assisi.
+              </li>
+              <li>
+                Iconografie (Partea III și deschidere): <a class="biblio-link" href="https://basilica.ro/foto-icoanele-noilor-sfinti-canonizati-de-biserica-ortodoxa-romana/" target="_blank" rel="noopener noreferrer">Icoanele noilor sfinți români (Basilica.ro)&nbsp;↗</a>; icoane de Florentina Mardari via <a class="biblio-link" href="https://doxologia.ro/sfantul-cuvios-paisie-de-la-sihastria" target="_blank" rel="noopener noreferrer">Doxologia - Sf. Paisie&nbsp;↗</a> și <a class="biblio-link" href="https://doxologia.ro/sfantul-cuvios-cleopa-de-la-sihastria" target="_blank" rel="noopener noreferrer">Sf. Cleopa&nbsp;↗</a>; planșele 01-05 sunt realizate pentru această lucrare.
+              </li>
+              <li>
+                Arhivă video YouTube: <a class="biblio-link" href="https://www.youtube.com/watch?v=eZnqyIh_eRI" target="_blank" rel="noopener noreferrer">Psalții Mănăstirii Putna&nbsp;↗</a>, <a class="biblio-link" href="https://www.youtube.com/watch?v=pwMBCEI7TFM" target="_blank" rel="noopener noreferrer">TRINITAS TV (2025)&nbsp;↗</a>, <a class="biblio-link" href="https://www.youtube.com/watch?v=Tvg6nMlg2Os" target="_blank" rel="noopener noreferrer">Pr. Paisie Olaru&nbsp;↗</a>, <a class="biblio-link" href="https://www.youtube.com/watch?v=0n0yZXMhFdw" target="_blank" rel="noopener noreferrer">Documentar TVR Sf. Dumitru Stăniloae&nbsp;↗</a>.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand-col">
+        <strong>„Fericiți făcătorii de pace, că aceia fiii lui Dumnezeu se vor chema” (Matei 5, 9)</strong>
+        <p>Lucrare pentru concursul național cu participare internațională „Împreună cu Hristos în viață”</p>
+        <button id="printPdfBtn" class="footer-print-btn" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>Salvează / Tipărește PDF</span>
+        </button>
+      </div>
+      <div class="footer-author-col">
+        <p>Realizat de <span class="footer-gold">Popovici Tudor-Constantin</span></p>
+        <p>Liceul Teoretic „George Moroianu”, Săcele, județul Brașov</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX (planșe ilustrate) -->
+  <div id="lightboxModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-top">
+        <span id="lightboxTitle">Planșă ilustrată</span>
+        <button id="lightboxClose" class="modal-close" type="button" aria-label="Închide fereastra" data-tooltip="Închide fereastra">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="lightbox-stage">
+        <button id="lightboxPrev" class="lightbox-nav prev" type="button" aria-label="Imaginea anterioară" data-tooltip="Imaginea anterioară">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <img id="lightboxImg" src="" alt="">
+        <button id="lightboxNext" class="lightbox-nav next" type="button" aria-label="Imaginea următoare" data-tooltip="Imaginea următoare">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+      <div class="lightbox-progress" aria-hidden="true"><span id="lightboxProgressFill"></span></div>
+      <div id="lightboxThumbs" class="lightbox-thumbs" aria-label="Alege planșa"></div>
+      <div class="modal-footer">
+        <span id="lightboxDesc"></span>
+        <strong id="lightboxCount" class="lightbox-count"></strong>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/lenis.min.js"></script>
+  <script src="js/gsap.min.js"></script>
+  <script src="js/ScrollTrigger.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
